@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Grievance | Digital Complaint Management</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">SG</span><div><strong>Smart Grievance</strong><small>Digital Complaint Management</small></div></div>
+  <nav>
+    <a href="#home">Home</a><a href="#submit">Submit Complaint</a><a href="#track">Track</a><a href="#dashboard">Dashboard</a>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div>
+    <span class="pill">Community Digital Service</span>
+    <h1>Report a problem.<br><span>Track the solution.</span></h1>
+    <p>A simple digital platform for submitting complaints, tracking progress and managing community issues.</p>
+    <div class="actions"><a class="btn primary" href="#submit">Submit a Complaint</a><a class="btn secondary" href="#track">Track Complaint</a></div>
+  </div>
+  <div class="hero-card">
+    <div class="mini-stat"><b id="totalHome">0</b><span>Total complaints</span></div>
+    <div class="mini-stat"><b id="pendingHome">0</b><span>Pending</span></div>
+    <div class="mini-stat"><b id="resolvedHome">0</b><span>Resolved</span></div>
+  </div>
+</section>
+
+<section id="submit" class="section">
+  <div class="section-head"><div><span class="eyebrow">01 • Submit</span><h2>Register a complaint</h2><p>Provide the details below. A complaint ID will be generated automatically.</p></div></div>
+  <form id="complaintForm" class="card form-grid">
+    <label>Full Name<input required name="name" placeholder="Enter your name"></label>
+    <label>Email<input required type="email" name="email" placeholder="name@example.com"></label>
+    <label>Phone<input required name="phone" placeholder="10-digit mobile number"></label>
+    <label>Category<select required name="category"><option value="">Select category</option><option>Road & Transport</option><option>Water & Sanitation</option><option>Electricity</option><option>Waste Management</option><option>Public Safety</option><option>Education</option><option>Other</option></select></label>
+    <label class="full">Location<input required name="location" placeholder="Area / street / locality"></label>
+    <label class="full">Complaint Title<input required name="title" placeholder="Short title of the issue"></label>
+    <label class="full">Description<textarea required name="description" rows="5" placeholder="Explain the problem clearly"></textarea></label>
+    <label>Priority<select name="priority"><option>Normal</option><option>High</option><option>Urgent</option></select></label>
+    <label>Attachment<input type="file" name="attachment" accept="image/*,.pdf"></label>
+    <div class="full"><button class="btn primary" type="submit">Submit Complaint</button></div>
+  </form>
+  <div id="submitResult" class="result hidden"></div>
+</section>
+
+<section id="track" class="section alt">
+  <div class="section-head"><div><span class="eyebrow">02 • Track</span><h2>Track your complaint</h2><p>Enter the complaint ID generated after submission.</p></div></div>
+  <div class="track-box card"><input id="trackId" placeholder="Example: SG-20260924-1234"><button class="btn primary" onclick="trackComplaint()">Track</button></div>
+  <div id="trackResult"></div>
+</section>
+
+<section id="dashboard" class="section">
+  <div class="section-head"><div><span class="eyebrow">03 • Admin Dashboard</span><h2>Complaint overview</h2><p>Demo admin panel for your BSc IT project presentation.</p></div></div>
+  <div class="stats">
+    <div class="stat card"><span>Total</span><b id="total">0</b></div>
+    <div class="stat card"><span>Pending</span><b id="pending">0</b></div>
+    <div class="stat card"><span>In Progress</span><b id="progress">0</b></div>
+    <div class="stat card"><span>Resolved</span><b id="resolved">0</b></div>
+  </div>
+  <div class="toolbar card"><input id="search" oninput="renderTable()" placeholder="Search complaint, name or category..."><select id="statusFilter" onchange="renderTable()"><option>All</option><option>Pending</option><option>In Progress</option><option>Resolved</option></select></div>
+  <div class="table-wrap card"><table><thead><tr><th>ID</th><th>Citizen</th><th>Category</th><th>Issue</th><th>Priority</th><th>Status</th><th>Action</th></tr></thead><tbody id="complaintTable"></tbody></table></div>
+</section>
+</main>
+
+<footer><strong>Smart Grievance</strong> • BSc IT Third Year Project Demo <span>Data is stored locally in this demo browser.</span></footer>
+<script src="script.js"></script>
+</body>
+</html>
